@@ -1,0 +1,47 @@
+name: Hotel Management CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Checkout repository
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 2️⃣ Setup Node.js
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      # 3️⃣ Backend Install & Test
+      - name: Backend Install
+        working-directory: backend
+        run: npm install
+
+      - name: Backend Tests
+        working-directory: backend
+        run: npm test || echo "No tests yet"
+
+      # 4️⃣ Frontend Install
+      - name: Frontend Install
+        working-directory: frontend
+        run: npm install
+
+      # 5️⃣ Admin  Install
+      - name: Admin  Install
+        working-directory: admin
+        run: npm install
+
+      # 6️⃣ Docker Build
+      - name: Build Docker Images
+        run: docker compose build

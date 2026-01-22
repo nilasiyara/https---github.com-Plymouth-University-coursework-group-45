@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  backend:
+    container_name: hotel_backend
+    build: ./backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    restart: always
+
+  frontend:
+    container_name: hotel_frontend
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: always
+
+  admin:
+    container_name: hotel_admin
+    build: ./admin
+    ports:
+      - "5174:5173"   # admin runs on different port
+    depends_on:
+      - backend
+    restart: always
